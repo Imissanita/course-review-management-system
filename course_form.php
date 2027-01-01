@@ -63,7 +63,7 @@ if (form_sent()) {
             $c_id = (int) query('SELECT LAST_INSERT_ID()')->fetchColumn();
         }
         foreach (['teacher' => 't_id', 'student' => 's_id'] as $type => $column) {
-            query("DELETE FROM course_$type WHERE c_id = ?", [$c_id]);
+            query("DELETE FROM course_$type WHERE c_id = ?", [$c_id]);   // reviews are kept
             foreach (array_unique($chosen[$type]) as $id) {
                 // SELECT makes sure the person still exists
                 query("INSERT INTO course_$type (c_id, $column) SELECT ?, $column FROM $type WHERE $column = ?", [$c_id, $id]);

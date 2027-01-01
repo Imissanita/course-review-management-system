@@ -1,9 +1,9 @@
 <?php
-// Admin sees every course. Students and teachers see only their own.
+// Admin sees, searches and deletes courses.
 require 'functions.php';
-allow('admin', 'teacher', 'student');
+allow('admin');
 
-if (role() === 'admin' && form_sent()) {
+if (form_sent()) {
     $image = query('SELECT course_image FROM courses WHERE c_id = ?', [post('delete')])->fetchColumn();
     if (query('DELETE FROM courses WHERE c_id = ?', [post('delete')])->rowCount()) {
         if ($image) {
@@ -21,23 +21,16 @@ $sort = isset($_GET['sort']) && is_string($_GET['sort']) && isset($sorts[$_GET['
 
 $where = '(c.course_name LIKE ? OR c.course_description LIKE ?)';
 $values = ["%$search%", "%$search%"];
-if (role() === 'student') {
-    $where .= ' AND c.c_id IN (SELECT c_id FROM course_student WHERE s_id = ?)';
-    $values[] = user_id();
-} elseif (role() === 'teacher') {
-    $where .= ' AND c.c_id IN (SELECT c_id FROM course_teacher WHERE t_id = ?)';
-    $values[] = user_id();
-}
 $courses = query("SELECT c.*, COUNT(r.id) AS total, AVG(r.rating) AS rating
                   FROM courses c LEFT JOIN review r ON r.c_id = c.c_id
                   WHERE $where GROUP BY c.c_id ORDER BY {$sorts[$sort]}", $values)->fetchAll();
 
-$title = role() === 'admin' ? 'Courses' : 'Your courses';
+$title = 'Courses';
 require 'header.php';
 ?>
 <div class="heading">
     <h1><?= e($title) ?></h1>
-    <?php if (role() === 'admin'): ?><a class="button" href="course_form.php">Add course</a><?php endif ?>
+    <a class="button" href="course_form.php">Add course</a>
 </div>
 <form class="filter">
     <label>Search <input type="search" name="search" value="<?= e($search) ?>"></label>
@@ -52,7 +45,7 @@ require 'header.php';
 </form>
 
 <?php if (!$courses): ?>
-    <p><?= $search !== '' ? 'No course matches your search.' : (role() === 'admin' ? 'No courses yet. Add the first one.' : 'You have no courses yet. Ask the admin to add you.') ?></p>
+    <p><?= $search !== '' ? 'No course matches your search.' : 'No courses yet. Add the first one.' ?></p>
 <?php endif ?>
 <div class="courses">
     <?php foreach ($courses as $c): ?>
@@ -65,15 +58,13 @@ require 'header.php';
             <h2><a href="course.php?id=<?= $c['c_id'] ?>"><?= e($c['course_name']) ?></a></h2>
             <p><span class="badge"><?= stars($c['rating']) ?></span> <?= $c['total'] ?> <?= $c['total'] == 1 ? 'review' : 'reviews' ?></p>
             <p><?= e(mb_strimwidth($c['course_description'], 0, 90, '...')) ?></p>
-            <?php if (role() === 'admin'): ?>
-                <div class="actions">
-                    <a href="course_form.php?id=<?= $c['c_id'] ?>">Edit and assign</a>
-                    <form method="post" onsubmit="return confirm('Delete this course and all its reviews?')">
-                        <?= form_token() ?>
-                        <button class="link" name="delete" value="<?= $c['c_id'] ?>">Delete</button>
-                    </form>
-                </div>
-            <?php endif ?>
+            <div class="actions">
+                <a href="course_form.php?id=<?= $c['c_id'] ?>">Edit and assign</a>
+                <form method="post" onsubmit="return confirm('Delete this course and all its reviews?')">
+                    <?= form_token() ?>
+                    <button class="link" name="delete" value="<?= $c['c_id'] ?>">Delete</button>
+                </form>
+            </div>
         </article>
     <?php endforeach ?>
 </div>

@@ -4,8 +4,8 @@ $here = basename($_SERVER['SCRIPT_NAME']);
 $links = [
     'admin'   => ['dashboard.php' => 'Dashboard', 'courses.php' => 'Courses', 'people.php?type=student' => 'Students',
                   'people.php?type=teacher' => 'Teachers', 'password.php' => 'Change password'],
-    'teacher' => ['courses.php' => 'Your courses', 'password.php' => 'Change password'],
-    'student' => ['courses.php' => 'Your courses', 'password.php' => 'Change password'],
+    'teacher' => ['teacher.php' => 'Dashboard', 'password.php' => 'Change password'],
+    'student' => ['student.php' => 'Dashboard', 'password.php' => 'Change password'],
 ][role()] ?? [];
 ?>
 <!DOCTYPE html>

@@ -7,8 +7,8 @@ session_start();
 // For each role: table, id column, login column and first page
 const ROLES = [
     'admin'   => ['admin', 'admin_id', 'username', 'dashboard.php'],
-    'teacher' => ['teacher', 't_id', 'email', 'courses.php'],
-    'student' => ['student', 's_id', 'email', 'courses.php'],
+    'teacher' => ['teacher', 't_id', 'email', 'teacher.php'],
+    'student' => ['student', 's_id', 'email', 'student.php'],
 ];
 
 // Run a query. Values are always sent separately from the SQL.
@@ -106,6 +106,12 @@ function can_open_course($c_id)
     }
     [$table, $column] = role() === 'student' ? ['course_student', 's_id'] : ['course_teacher', 't_id'];
     return (bool) query("SELECT 1 FROM $table WHERE c_id = ? AND $column = ?", [$c_id, user_id()])->fetch();
+}
+
+// Reviews show only the month, so nobody can guess who wrote one on which day
+function month($date)
+{
+    return date('F Y', strtotime($date));
 }
 
 function stars($rating)

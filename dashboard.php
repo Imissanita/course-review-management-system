@@ -4,9 +4,9 @@ allow('admin');
 
 $counts = query('SELECT (SELECT COUNT(*) FROM courses) AS courses, (SELECT COUNT(*) FROM student) AS students,
                         (SELECT COUNT(*) FROM teacher) AS teachers, (SELECT COUNT(*) FROM review) AS reviews')->fetch();
-$latest = query('SELECT r.*, c.course_name, s.name FROM review r
+$latest = query('SELECT r.c_id, r.rating, r.review, r.date, c.course_name, t.name AS teacher FROM review r
                  JOIN courses c ON c.c_id = r.c_id
-                 JOIN student s ON s.s_id = r.s_id
+                 JOIN teacher t ON t.t_id = r.t_id
                  ORDER BY r.date DESC, r.id DESC LIMIT 5')->fetchAll();
 
 $title = 'Dashboard';
@@ -26,7 +26,7 @@ require 'header.php';
     <article class="review">
         <span class="badge">★ <?= $r['rating'] ?></span>
         <strong><a href="course.php?id=<?= $r['c_id'] ?>"><?= e($r['course_name']) ?></a></strong>
-        <small><?= e($r['name']) ?>, <?= e($r['date']) ?></small>
+        <small>Teacher: <?= e($r['teacher']) ?>, <?= month($r['date']) ?></small>
         <p><?= nl2br(e($r['review'])) ?></p>
     </article>
 <?php endforeach ?>

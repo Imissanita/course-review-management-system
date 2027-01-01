@@ -1,26 +1,27 @@
 # Course Review Management System
 
-A web application where students rate and review the courses they have taken, and teachers read the feedback.
+A web application where students give anonymous reviews of their subjects and teachers, and teachers read the feedback about them.
 
 This was first made in 2023 as a summer project for the Bachelor of Information Management (Tribhuvan University), for the
 College of Business Management. The original code was lost, so this version was rebuilt in 2027 from the project report.
 
 Made with PHP, MySQL, HTML and CSS.
 
-![Admin dashboard](screenshots/dashboard.png)
+![Student dashboard](screenshots/student.png)
 
-![Course reviews](screenshots/reviews.png)
+![Teacher dashboard](screenshots/teacher.png)
 
 ## What each person can do
 
-| Admin | Teacher | Student |
-|---|---|---|
-| Add, edit and delete courses | See the courses they teach | See the courses they take |
-| Add, search and delete students and teachers | See the rating and number of reviews | Give a rating from 1 to 5 |
-| Choose who teaches and takes a course | Read the reviews | Write or edit a review |
-| See all reviews | | |
+**Student dashboard:** shows each subject with the teacher who teaches it. The student gives a rating from 1 to 5 and a review
+for that subject and teacher, and can edit it later.
 
-Everyone can search and sort courses, and change their password.
+**Teacher dashboard:** shows the teacher's own subjects, average rating and reviews. Teachers do not see reviews about other
+teachers.
+
+**Admin:** adds courses, students and teachers, and decides who teaches and who studies each course.
+
+Reviews are anonymous. No page shows a student's name, not even to the admin, and only the month is shown.
 
 ## Run it with XAMPP
 
@@ -44,9 +45,9 @@ Change these passwords before you put the site online.
 ## Choices in this version
 
 - Passwords are saved as hashes
-- A student has one review per course and can edit it
-- Only the admin sees who wrote a review, so students can be honest
-- The course page shows how many students gave each rating
+- A student has one review for each subject and teacher
+- The database still keeps the student's id with each review. It is needed to stop double reviews and to let students edit.
+  So a person with direct access to the database could find out who wrote a review.
 
 ## Tables
 

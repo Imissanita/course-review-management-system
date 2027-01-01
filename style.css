@@ -64,3 +64,4 @@ fieldset { border: 1px solid #ced4da; border-radius: 4px; margin: 0 0 1rem; padd
 .scroll { overflow-x: auto; }
 table { border-collapse: collapse; width: 100%; background: #fff; }
 th, td { text-align: left; padding: .6rem .8rem; border-bottom: 1px solid #ced4da; }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
