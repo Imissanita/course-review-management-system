@@ -7,6 +7,19 @@ College of Business Management. The original code was lost, so this version was 
 
 Made with PHP, MySQL, HTML and CSS.
 
+## Live demo
+
+**https://course-review-management-system-sit.vercel.app**
+
+This is only a demo with sample data, hosted on Vercel. Vercel does not run PHP and MySQL by default, so the demo is a
+JavaScript version of the same pages (in the `site` folder). It has no login: choose a student, a teacher or the admin from
+the "Open as" list. Anything you add stays only in your own browser.
+
+The full project, with login and a database, is the PHP and MySQL code in this repository. See
+[Run it with XAMPP](#run-it-with-xampp).
+
+## Screenshots
+
 ![Student dashboard](screenshots/student.png)
 
 ![Teacher dashboard](screenshots/teacher.png)
@@ -22,11 +35,6 @@ teachers.
 **Admin:** adds courses, students and teachers, and decides who teaches and who studies each course.
 
 Reviews are anonymous. No page shows a student's name, not even to the admin, and only the month is shown.
-
-## Demo
-
-The `site` folder is a demo with sample data. It has the same pages, but it is written in JavaScript so it can run without PHP
-and MySQL. It has no login, and anything you add stays only in your own browser.
 
 ## Run it with XAMPP
 
