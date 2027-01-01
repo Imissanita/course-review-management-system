@@ -1,0 +1,5 @@
+# Only pictures belong here. Never run or show anything else.
+Require all denied
+<FilesMatch "\.(jpg|png|webp)$">
+    Require all granted
+</FilesMatch>
