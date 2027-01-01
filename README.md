@@ -23,6 +23,11 @@ teachers.
 
 Reviews are anonymous. No page shows a student's name, not even to the admin, and only the month is shown.
 
+## Demo
+
+The `site` folder is a demo with sample data. It has the same pages, but it is written in JavaScript so it can run without PHP
+and MySQL. It has no login, and anything you add stays only in your own browser.
+
 ## Run it with XAMPP
 
 1. Copy this folder to `C:\xampp\htdocs\course-review-system`
